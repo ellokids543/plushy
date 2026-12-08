@@ -27,8 +27,15 @@ jobs:
       - name: Build plugin
         run: gradle build
 
-      - name: Upload plugin JAR
+      - name: Package JAR into ZIP
+        run: |
+          mkdir -p Plushies-Release
+          cp build/libs/*.jar Plushies-Release/
+          cd Plushies-Release
+          zip Plushies-Plugin.zip *.jar
+
+      - name: Upload ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Plushies-JAR
-          path: build/libs/*.jar
+          name: Plushies-Plugin-ZIP
+          path: Plushies-Release/Plushies-Plugin.zip
